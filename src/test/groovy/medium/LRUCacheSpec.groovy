@@ -8,7 +8,7 @@ class LRUCacheSpec extends Specification {
 
     def "should return -1 for a key that was never put"() {
         given:
-        def cache = new LRUCache(2)
+        def cache = new LRUCache3(2)
 
         expect:
         cache.get(1) == -1
@@ -24,7 +24,7 @@ class LRUCacheSpec extends Specification {
     @Unroll
     def "should store and return #count entries within capacity #capacity"() {
         given:
-        def cache = new LRUCache(capacity)
+        def cache = new LRUCache3(capacity)
 
         when:
         (1..count).each { cache.put(it, it * 10) }
@@ -42,7 +42,7 @@ class LRUCacheSpec extends Specification {
 
     def "should follow the scenario from the task description"() {
         given:
-        def cache = new LRUCache(2)
+        def cache = new LRUCache3(2)
 
         when:
         cache.put(1, 1)
@@ -68,7 +68,7 @@ class LRUCacheSpec extends Specification {
 
     def "should evict the least recently used entry when capacity is exceeded"() {
         given:
-        def cache = new LRUCache(3)
+        def cache = new LRUCache3(3)
 
         when:
         cache.put(1, 1)
@@ -85,7 +85,7 @@ class LRUCacheSpec extends Specification {
 
     def "should refresh an entry on get so it survives the next eviction"() {
         given:
-        def cache = new LRUCache(3)
+        def cache = new LRUCache3(3)
         cache.put(1, 1)
         cache.put(2, 2)
         cache.put(3, 3)
@@ -104,7 +104,7 @@ class LRUCacheSpec extends Specification {
 
     def "should overwrite the value on put for an existing key"() {
         given:
-        def cache = new LRUCache(2)
+        def cache = new LRUCache3(2)
 
         when:
         cache.put(1, 1)
@@ -116,7 +116,7 @@ class LRUCacheSpec extends Specification {
 
     def "should refresh an entry on put for an existing key"() {
         given:
-        def cache = new LRUCache(2)
+        def cache = new LRUCache3(2)
 
         when: "put on key 1 makes it the most recently used one, so key 2 stays the least recently used"
         cache.put(1, 1)
@@ -132,7 +132,7 @@ class LRUCacheSpec extends Specification {
 
     def "should survive the failing LeetCode testcase with put on an existing key"() {
         given:
-        def cache = new LRUCache(2)
+        def cache = new LRUCache3(2)
 
         when: "put(2, 3) should make key 2 the most recently used one, so put(4, 1) evicts key 1"
         cache.put(2, 1)
@@ -147,7 +147,7 @@ class LRUCacheSpec extends Specification {
 
     def "should keep only the most recent entry for capacity 1"() {
         given:
-        def cache = new LRUCache(1)
+        def cache = new LRUCache3(1)
 
         when:
         cache.put(1, 1)
@@ -161,7 +161,7 @@ class LRUCacheSpec extends Specification {
     @Unroll
     def "should keep at most #capacity entries after #total sequential puts"() {
         given:
-        def cache = new LRUCache(capacity)
+        def cache = new LRUCache3(capacity)
 
         when:
         (1..total).each { cache.put(it, it * 10) }
