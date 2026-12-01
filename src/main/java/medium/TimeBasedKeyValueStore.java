@@ -36,12 +36,19 @@ public class TimeBasedKeyValueStore {
             if (values == null) {
                 return "";
             }
-            for (int i = values.times.size() - 1; i >= 0; i--) {
-                if (values.times.get(i) <= timestamp) {
-                    return values.values().get(i);
+            int lo = 0;
+            int hi = values.times.size() - 1;
+            int found = -1;
+            while (lo <= hi) {
+                int mid = (lo + hi) >>> 1;
+                if (values.times.get(mid) <= timestamp) {
+                    found = mid;
+                    lo = mid + 1;
+                } else {
+                    hi = mid - 1;
                 }
             }
-            return "";
+            return found < 0 ? "" : values.values().get(found);
         }
     }
 

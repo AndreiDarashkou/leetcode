@@ -20,8 +20,9 @@ public class TreeNode {
     }
 
     public static TreeNode of(List<Integer> values) {
-        List<TreeNode> nodes = values.stream().map(val -> val == null ? null : new TreeNode(val))
-                .collect(Collectors.toList());
+        List<TreeNode> nodes = values.stream()
+                .map(val -> val == null ? null : new TreeNode(val))
+                .toList();
         for (int i = 0; i < nodes.size(); i++) {
             TreeNode current = nodes.get(i);
             if (current == null) {
@@ -34,7 +35,7 @@ public class TreeNode {
                 current.right = nodes.get(2 + i * 2);
             }
         }
-        return nodes.get(0);
+        return nodes.getFirst();
     }
 
     @Override
